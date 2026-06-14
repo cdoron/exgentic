@@ -212,7 +212,7 @@ class SWEBenchSession(Session):
         self._final_patch = generate_patch(
             env=self.env,
             cwd=self.container_repo_dir,
-            base_commit=self.container_base_commit,
+            base_commit=self._instance["base_commit"],
         )
         self._done = True
         return None
@@ -317,7 +317,7 @@ class SWEBenchSession(Session):
             return generate_patch(
                 env=self.env,
                 cwd=self.container_repo_dir,
-                base_commit=self.container_base_commit,
+                base_commit=self._instance["base_commit"],
             )
         except Exception as e:
             self.logger.exception(f"SCORE | Patch generation failed: {e}")
@@ -399,6 +399,10 @@ class SWEBenchSession(Session):
             self.logger.error(
                 f"ENV | Base commit mismatch: expected {self._instance['base_commit']} "
                 f"| got {self.container_base_commit}"
+            )
+            self.logger.warning(
+                "ENV | Patch will be diffed against the expected base commit "
+                f"({self._instance['base_commit']}) to ensure harness compatibility"
             )
 
 

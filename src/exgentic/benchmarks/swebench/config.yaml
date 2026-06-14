@@ -92,7 +92,7 @@ benchmark:
 
 # Evaluation settings
 evaluation:
-  harness_timeout: 1800            # Timeout for SWE-bench harness evaluation (seconds)
+  harness_timeout: 3600            # Timeout for SWE-bench harness evaluation (seconds)
   max_workers: 1                   # Number of parallel workers for evaluation
   cache_level: "instance"          # Cache level for evaluation
   open_file_limit: 4096            # Open file limit for evaluation
